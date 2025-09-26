@@ -8,7 +8,18 @@ dotenv.config();
 const GOOGLE_API_KEY ="AIzaSyBA4wpULJqhtpjByJu_eBYreqV3WJZkxnQ"
 
 const app = express();
-app.use(cors());
+
+import cors from 'cors';
+
+const allowedOrigins = ['https://abhinav84094.github.io']; // Replace with your GitHub Pages URL
+
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type'],
+}));
+
+
 app.use(express.json());
 
 const ai = new GoogleGenAI({
