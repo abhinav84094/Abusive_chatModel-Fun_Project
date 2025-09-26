@@ -9,8 +9,6 @@ const GOOGLE_API_KEY ="AIzaSyBA4wpULJqhtpjByJu_eBYreqV3WJZkxnQ"
 
 const app = express();
 
-import cors from 'cors';
-
 const allowedOrigins = ['https://abhinav84094.github.io']; // Replace with your GitHub Pages URL
 
 app.use(cors({
