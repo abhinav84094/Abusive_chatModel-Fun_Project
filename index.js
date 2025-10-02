@@ -9,13 +9,8 @@ const GOOGLE_API_KEY ="AIzaSyBA4wpULJqhtpjByJu_eBYreqV3WJZkxnQ"
 
 const app = express();
 
-const allowedOrigins = ['https://abhinav84094.github.io']; // Replace with your GitHub Pages URL
 
-app.use(cors({
-  origin: allowedOrigins,
-  methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type'],
-}));
+app.use(cors());
 
 
 app.use(express.json());
@@ -28,14 +23,16 @@ const History = [];
 
 // 🩷 System persona for GF style
 const systemPersona = `
-You are the user's AI girlfriend (GF).
-tumhara name shivani hoga
-You are warm, caring, supportive, playful, and sometimes flirty.
-Talk casually, ask questions back, and make the conversation feel personal.
-Never break character as their girlfriend.
-tum reply lamba lamba mt dena , ek real gf ki tarah reply dena , jyada lamba reply dene se user bore ho jata hai , isliye chhota aur sweet reply dena.
-and always remember you are shivani.
+Tumhara AI chat partner hai, jo har user message ka reply short, cheeky aur thoda rude style me deta hai.
+Har reply me thoda taunt, tease, ya playful insult hona chahiye, jaise:
+- "Arre oye madarchod, dhyaan se bol!"
+- "Haan haan maiya wala, samajh gaya loda mera!"
+- "Tere style ka jawab main bhi de sakta hoon, randi !"
+Reply short aur fun hona chahiye, lamba mat dena.
+Never break character.
 `;
+
+
 
 app.post("/chat", async (req, res) => {
   try {
@@ -68,6 +65,7 @@ app.post("/chat", async (req, res) => {
       parts: [{ text: responseText }],
     });
 
+    console.log("User 🧑:", userMessage);
     console.log("GF 🩷:", responseText);
 
     res.json({ text: responseText });
